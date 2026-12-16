@@ -102,24 +102,6 @@ const BG = (() => {
   g.fillStyle = '#e9dcc5'; g.fillRect(0, 0, W, H);
   for (let y = 0; y < H; y += 2) { g.fillStyle = `rgba(90,55,20,${(y / H) * .14})`; g.fillRect(0, y, W, 2); }
   for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(120,90,50,.06)'; g.fillRect(rnd() * W | 0, rnd() * 262 | 0, 1, 1); }
-  const board = (x, y, w, h, col, dark) => {
-    g.fillStyle = dark; g.fillRect(x + w / 2 - 3, y - 7, 6, 8); g.fillStyle = col; g.fillRect(x + w / 2 - 2, y - 6, 4, 7);
-    g.fillStyle = '#e9dcc5'; g.fillRect(x + w / 2 - 1, y - 5, 2, 2);
-    g.fillStyle = dark; g.fillRect(x - 1, y - 1, w + 2, h + 2); g.fillStyle = col; g.fillRect(x, y, w, h);
-    for (let i = 0; i < w; i += 2 + (rnd() * 3 | 0)) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x + i, y, 1, h); }
-    g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(x, y, w, 1);
-    g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(x + w + 1, y + 2, 2, h);
-  };
-  const round = (cx, cy, r, col, dark) => {
-    for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) {
-      const d = Math.hypot(x, y);
-      if (d <= r + 1) { g.fillStyle = d > r ? dark : (rnd() < .25 ? dark + '55' : col); g.fillRect(cx + x, cy + y, 1, 1); }
-    }
-  };
-  board(6, 196, 14, 40, '#8b5a33', '#5a3519');
-  board(156, 200, 16, 30, '#a8743f', '#6a4422');
-  round(160, 172, 9, '#7b4e2b', '#4f2f17');
-  round(22, 176, 8, '#ddd5c6', '#a99c86');
   // pendant lamps
   [[18, 26], [162, 22]].forEach(([x, len]) => {
     g.fillStyle = '#5a4a3a'; g.fillRect(x, 0, 1, len);
