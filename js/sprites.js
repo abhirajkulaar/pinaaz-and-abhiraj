@@ -507,22 +507,25 @@ const CIGS = { pal: { K: '#2a1a14', W: '#f7f4ee', w: '#d9d3c8', R: '#c8262c', r:
   '..KKKKKKKK..',
 ] };
 
-/* ---------- nosy aunty at the window, binoculars up ---------- */
-const AUNTY = { pal: { H: '#9a9a9a', h: '#707070', S: '#c99070', s: '#a8724f', B: '#1b1b1b', b: '#4a4a4a', g: '#9fd3ff', M: '#8a3a30', D: '#b0306a', d: '#7f2050', o: '#e0b84a' }, rows: [
-  '.....HHH......',
-  '....HhHHH.....',
-  '...HHHHHHH....',
-  '..HHHhHHHHH...',
-  '..HSSSSSSSH...',
-  '.SBBBBSBBBBS..',
-  '.SBgBBbBgBBS..',
-  '.SBBBBSBBBBS..',
-  '..HSSSMMSSH...',
-  '..HsSSSSSsH...',
-  '...SSSSSSS....',
-  '..DDDoSoDDD...',
-  '.DDDDDoDDDDD..',
-  '.DDdDDDDDdDD..',
-  '.DDdDDDDDdDD..',
-  '.DDDDDDDDDDD..',
+/* ---------- nosy aunty at the window ---------- */
+const AUNTY = { pal: { H: '#a0a0a0', h: '#767676', S: '#c99070', s: '#a8724f', k: '#5a5a5a', E: '#1b1215', r: '#c8262c',
+  M: '#6a2a24', D: '#b0306a', d: '#7f2050', o: '#e0b84a' }, rows: [
+  '........HHHH........',
+  '.......HHhHHH.......',
+  '.....HHHHHHHHHH.....',
+  '....HHHhHHHHhHHH....',
+  '....HHSSSSSSSSHH....',
+  '....HSSSSSrSSSSH....',
+  '....HSkkSSSSkkSH....',
+  '....HSEESSSSEESH....',
+  '....HSSSSssSSSSH....',
+  '....HSSSSMMSSSSH....',
+  '....HSSSSMMSSSSH....',
+  '....HHSSSSSSSSHH....',
+  '.....HsSSSSSSsH.....',
+  '......sSSSSSSs......',
+  '...DDDDDoSSoDDDDD...',
+  '..DDDDDDDooDDDDDDD..',
+  '..DDdDDDDDDDDDDdDD..',
+  '..DDdDDDDDDDDDDdDD..',
 ] };

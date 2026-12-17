@@ -114,38 +114,43 @@ SCENES.d2_bpcl = {
 /* ---------- Sector 52: dropping her home, good night ---------- */
 SCENES.d2_dropoff = {
   init() {
-    Object.assign(sc, { ay: 0, carX: W + 20, out: false, px: 100, pGone: false, wave: false, abOut: false });
+    Object.assign(sc, { ay: 0, bang: false, carX: W + 20, out: false, px: 100, pGone: false, wave: false, abOut: false });
     backBtn('select');
     run(async () => {
       sfx.vroom(); await tween(sc, { carX: -6 }, 1700, t => 1 - (1 - t) * (1 - t));
-      await wait(300); sfx.door(); sc.out = true; sc.abOut = true;
+      await wait(300); sfx.door(); sc.out = true;   // only Pinaaz gets out; Abhiraj stays at the wheel
       await wait(600);
       await tween(cam, { x: 90, y: 196, z: 1.6 }, 900);
       await dialog([{ who: 'Abhiraj', text: 'Good night, Pinaaz!' }, { who: 'Pinaaz', text: 'Good night! See you soon.' }]);
       sc.wave = true; spawn(124, 170, 8, 'heart', ['#e0457a', '#ff7aa8']); sfx.sparkle();
       await wait(700);
       sfx.blip(); tween(sc, { ay: 1 }, 500, t => 1 - (1 - t) * (1 - t));   // someone is watching...
-      await tween(cam, { x: 74, y: 150, z: 2.2 }, 700);
-      await wait(1600);
+      await tween(cam, { x: 67, y: 142, z: 3 }, 700);
+      await wait(300); sc.bang = true; sfx.ding();   // !
+      await wait(1500);
       await tween(cam, { x: 90, y: 160, z: 1 }, 600);
       sc.walking = true; await tween(sc, { px: 210 }, 1900, t => t); sc.walking = false; sc.pGone = true;
       sfx.door(); await wait(900);
       go('d2_result', { win: true, night: true, title: 'GOOD NIGHT', text: 'Day 2<br><b>complete!</b>', next: () => completePart(4, 2) });
     });
   },
-  update(dt) { if (sc.wave && Math.random() < dt * 2) spawn(44, 176, 1, 'heart', ['#e0457a', '#ff7aa8']); },
+  update(dt) { if (sc.wave && Math.random() < dt * 2) spawn(50, 204, 1, 'heart', ['#e0457a', '#ff7aa8']); },
   draw() {
     drawHerBuildingNight();
-    if (sc.ay > 0) {   // the aunty in the window, binoculars up, following Pinaaz
+    if (sc.ay > 0) {   // the aunty pops up in her window to watch
+      const gx = 56, gy = 152 - Math.round(18 * sc.ay);
       ctx.save(); ctx.beginPath(); ctx.rect(54, 130, 24, 22); ctx.clip();
       ctx.fillStyle = '#f5d36b'; ctx.fillRect(54, 130, 24, 22);
-      drawSprite(AUNTY, 59 + (sc.walking || sc.pGone ? 2 : 0), 152 - Math.round(16 * sc.ay), 1, {});
+      drawSprite(AUNTY, gx, gy, 1, { blink: blinking(.7) });
       ctx.restore();
       ctx.fillStyle = '#c9a24a'; ctx.fillRect(54, 150, 24, 2);   // sill
-      { const gx = 59 + (sc.walking || sc.pGone ? 2 : 0); if (sc.ay > .9 && (T * 3 | 0) % 4 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(gx + 3, 142, 1, 1); ctx.fillRect(gx + 8, 142, 1, 1); } }   // lens glint
+      if (sc.bang) {   // a bouncing "!" above her head
+        const ex = gx + 9, ey = 120 + Math.round(Math.abs(Math.sin(T * 6)) * -2);
+        ctx.fillStyle = '#1b1215'; ctx.fillRect(ex - 1, ey - 1, 4, 9); ctx.fillRect(ex - 1, ey + 9, 4, 4);
+        ctx.fillStyle = '#ff3b3b'; ctx.fillRect(ex, ey, 2, 7); ctx.fillRect(ex, ey + 10, 2, 2);
+      }
     }
-    drawNightCar(Math.round(sc.carX), 218, 0, sc.out ? '' : 'AP');
-    if (sc.abOut) drawSprite(ABHIRAJ_D2, 20, 172 + bob(1) * 3, 3, { blink: blinking(1.3) });
+    drawNightCar(Math.round(sc.carX), 218, 0, sc.out ? 'A' : 'AP');
     if (sc.out && !sc.pGone) {
       drawSprite(sc.wave ? PINAAZ_D2_SMILE : PINAAZ_D2, Math.round(sc.px), 172 + (sc.walking ? bob(0, 8) : bob(0)) * 3, 3, { blink: !sc.wave && blinking(0) });
       if (sc.wave && !sc.walking) { ctx.fillStyle = '#d9a07c'; ctx.fillRect(Math.round(sc.px) + 44, 196 + Math.round(Math.sin(T * 10) * 4), 6, 6); }   // waving
