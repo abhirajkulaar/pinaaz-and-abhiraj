@@ -18,6 +18,8 @@ function fit() {
   scr.imageSmoothingEnabled = false;
 }
 addEventListener('resize', fit); fit();
+// no long-press menus / text selection getting in the way of hold or tap controls
+document.addEventListener('contextmenu', e => e.preventDefault());
 function toCanvas(e) {
   const r = cv.getBoundingClientRect();
   return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
@@ -131,13 +133,23 @@ const D1_PARTS = [
   { n: 4, name: 'Lost Potato', scene: 'p4_sofa' },
 ];
 // parts are internal only: Day 1 flows straight from one to the next (?part=N jumps there for testing)
-function completePart(n) {
-  save.d1 = Math.max(save.d1 || 0, n); persist();
-  go(n < 4 ? D1_PARTS[n].scene : 'select');
+// Day 2: four parts
+const D2_PARTS = [
+  { n: 1, name: 'Road to Delhi', scene: 'd2_load' },
+  { n: 2, name: 'Cold Shower', scene: 'd2_delhi' },
+  { n: 3, name: 'Coffee & Cab', scene: 'd2_pickup' },
+  { n: 4, name: 'Spice Test', scene: 'd2_mall' },
+];
+const DAYS = { 1: { parts: D1_PARTS, total: 4 }, 2: { parts: D2_PARTS, total: 4 } };
+const dayDone = d => (save['d' + d] || 0) >= DAYS[d].total;
+function completePart(n, day = 1) {
+  const key = 'd' + day; save[key] = Math.max(save[key] || 0, n); persist();
+  const next = DAYS[day].parts[n];
+  go(next ? next.scene : 'select');
 }
-function startDay1() {
-  const m = location.search.match(/part=(\d)/);
-  go(D1_PARTS[Math.min(4, Math.max(1, m ? +m[1] : 1)) - 1].scene);
+function startDay(d) {
+  const m = location.search.match(/part=(\d)/), parts = DAYS[d].parts;
+  go(parts[Math.min(parts.length, Math.max(1, m ? +m[1] : 1)) - 1].scene);
 }
 
 /* ---------- particles ---------- */
@@ -236,8 +248,9 @@ function drawPair(px, ax, y, s, d1) {
 
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-  if (S && S.update) S.update(dt);
+  // keep real-time speed even at low frame rates: catch up in small fixed-size steps
+  const dt = Math.min(1, (now - last) / 1000); last = now;
+  for (let left = dt; left > 1e-6; left -= .05) { const step = Math.min(.05, left); T += step; if (S && S.update) S.update(step); }
   ctx.clearRect(0, 0, W, H);
   if (S && S.draw) S.draw(dt);
   drawParticles(dt);
@@ -248,4 +261,8 @@ function frame(now) {
   if (flash > 0) { scr.fillStyle = `rgba(255,255,255,${Math.min(1, flash)})`; scr.fillRect(0, 0, W, H); flash -= dt * 2.5; }
   requestAnimationFrame(frame);
 }
-function start() { go('select'); requestAnimationFrame(frame); }
+// ?scene=<name> jumps straight to one scene, for testing (e.g. ?scene=d2_bath)
+function start() {
+  const m = location.search.match(/scene=([a-z0-9_]+)/);
+  go(m && SCENES[m[1]] ? m[1] : 'select'); requestAnimationFrame(frame);
+}

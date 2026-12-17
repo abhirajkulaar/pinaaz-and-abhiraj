@@ -287,30 +287,49 @@ const MYSTERY = { pal: { X: '#141018', w: '#ffffff' }, rows: [
   '..XXXXX..XXXXX..',
 ] };
 
-/* ---------- grey MG ZS EV (side view, facing right) 46x19 ---------- */
+/* ---------- grey MG ZS EV (side view, facing right) 48x20 — based on the photo ---------- */
 const CAR = (() => {
-  const w = 46, h = 19, g = mkGrid(w, h), { put, rect } = painter(g);
-  rect(10, 2, 24, 7, 'G');
-  for (let i = 0; i < 5; i++) { rect(22, 3 + i, 12 + i, 1, 'W'); rect(34 + i, 3 + i, 2, 1, 'G'); }
-  for (let i = 0; i < 5; i++) rect(9 - i, 4 + i, i + 1, 1, 'G');
-  rect(11, 1, 21, 1, 'g');
-  rect(12, 3, 8, 5, 'W'); rect(20, 3, 2, 5, 'g');
-  rect(3, 8, 40, 6, 'G'); rect(1, 9, 44, 4, 'G'); rect(36, 8, 8, 1, 'G');
-  rect(4, 9, 37, 1, 'l');
-  rect(11, 8, 23, 1, 'g');
-  rect(21, 9, 1, 4, 'g'); rect(17, 10, 2, 1, 'k'); rect(27, 10, 2, 1, 'k');
-  rect(1, 13, 44, 2, 'k');
-  rect(42, 9, 3, 2, 'Y'); rect(1, 9, 2, 2, 'R');
-  for (const cx of [11, 35]) {
+  const w = 48, h = 20, g = mkGrid(w, h), { put, rect } = painter(g);
+  // body side (high beltline SUV)
+  rect(3, 8, 42, 6, 'G'); rect(2, 9, 45, 4, 'G'); rect(39, 8, 6, 1, 'G'); rect(44, 9, 3, 1, 'G');
+  rect(4, 9, 38, 1, 'l');                          // shoulder highlight
+  rect(3, 12, 42, 1, 'd');                         // lower body shade
+  // greenhouse: black window surround with tinted glass
+  rect(12, 2, 20, 1, 'G');                         // roof
+  for (let i = 0; i < 6; i++) rect(11 - i, 3 + i, i, 1, 'G');               // sloping tailgate
+  rect(5, 7, 6, 1, 'G'); rect(4, 8, 2, 1, 'G');
+  rect(11, 3, 22, 5, 'k');                         // window band (black pillars/frames)
+  for (let i = 0; i < 6; i++) rect(33, 3 + i, i + 1, 1, 'k');               // A-pillar base for windshield
+  rect(12, 3, 4, 4, 'W'); rect(17, 3, 7, 4, 'W'); rect(25, 3, 7, 4, 'W');   // quarter, rear-door, front-door glass
+  for (let i = 0; i < 4; i++) rect(32, 3 + i, i + 1, 1, 'W');               // windshield seen edge-on
+  rect(12, 3, 2, 1, 'w'); rect(17, 3, 3, 1, 'w'); rect(25, 3, 3, 1, 'w');   // glass glare
+  for (let i = 0; i < 6; i++) rect(34 + i, 3 + i, 2, 1, 'G');               // windshield frame / bonnet line
+  rect(13, 1, 18, 1, 'r'); put(13, 2, 'r'); put(30, 2, 'r');              // silver roof rails
+  rect(9, 2, 4, 1, 'k');                           // rear spoiler
+  rect(32, 7, 3, 1, 'k'); put(33, 6, 'G'); put(34, 6, 'G');                 // wing mirror
+  // door shut lines + handles
+  rect(16, 8, 1, 5, 'd'); rect(24, 8, 1, 5, 'd'); rect(32, 8, 1, 4, 'd');
+  rect(19, 9, 2, 1, 'k'); rect(27, 9, 2, 1, 'k');
+  put(35, 10, 'b'); put(36, 10, 'b');              // blue "electric" badge
+  // front: slim LED headlight, grille with the MG badge (charge port behind it)
+  rect(41, 9, 5, 1, 'Y'); put(46, 9, 'Y'); rect(40, 10, 3, 1, 'y');
+  rect(45, 10, 2, 3, 'k'); put(46, 11, 'c');
+  // rear light
+  rect(2, 8, 3, 2, 'R');
+  // black cladding + chrome sill
+  rect(2, 13, 45, 2, 'k'); rect(15, 13, 16, 1, 'c');
+  // wheels: black tyre, two-tone aero alloy
+  for (const cx of [11, 37]) {
     for (let dy = -6; dy <= 5; dy++) for (let dx = -6; dx <= 6; dx++) {
-      const d = Math.hypot(dx, dy), x = cx + dx, y = 14 + dy;
-      if (d <= 5.4 && d > 4.3 && dy <= 1) put(x, y, 'k');
-      if (d <= 4.2) put(x, y, 'K');
-      if (d <= 2.2) put(x, y, 'H');
+      const d = Math.hypot(dx, dy), x = cx + dx, y = 15 + dy, a = Math.atan2(dy, dx);
+      if (d <= 5.6 && d > 4.6 && dy <= 0) put(x, y, 'k');
+      if (d <= 4.5) put(x, y, 'K');
+      if (d <= 3.4) put(x, y, Math.floor((a + Math.PI) / (Math.PI / 3)) % 2 ? 'H' : 'h');
+      if (d <= 1.2) put(x, y, 'H');
     }
-    put(cx, 14, 'h');
   }
-  return { pal: { G: '#9ea3a8', g: '#6f747a', l: '#c8ccd0', W: '#2f3a46', k: '#2a2d31', K: '#151515', H: '#c9ccd0', h: '#555a60', Y: '#fff3b0', R: '#d3262b' },
+  return { pal: { G: '#70767c', l: '#959ba1', d: '#585d62', k: '#1e2124', W: '#2b333c', w: '#5a6672', r: '#c9cdd1',
+    K: '#121314', H: '#cfd3d7', h: '#3a3e43', Y: '#eaf4ff', y: '#9fb3c8', c: '#d0d4d8', R: '#b3202a', b: '#3aa0ff' },
     rows: g.map(r => r.join('')) };
 })();
 
@@ -381,4 +400,92 @@ const DAD_A = { pal: { K: '#16100f', S: '#c48a64', s: '#a5704f', E: '#1b1215', D
   '...PPPp..pPPP...',
   '...OOOO..OOOO...',
   '..OOOOO..OOOOO..',
+] };
+
+/* ---------- burger (10x8) ---------- */
+const BURGER = { pal: { b: '#b8742a', B: '#d9963f', w: '#fff3d6', g: '#5fae3a', y: '#f5c518', p: '#5a3420' }, rows: [
+  '..bbbbbb..',
+  '.bBBBBBBb.',
+  'bBwBBBwBBb',
+  'gggggggggg',
+  'yyyyyyyyy.',
+  'pppppppppp',
+  '.BBBBBBBB.',
+  '..bbbbbb..',
+] };
+
+/* ---------- Abhiraj in the shower: towel round the waist ---------- */
+const ABHIRAJ_BATH = { pal: { ...ABHIRAJ_D1.pal, B: '#3b7fc4', b: '#2c5f96' }, rows: [
+  ...ABHIRAJ_D1.rows.slice(0, 13),
+  '...SSSSSSSSSS...',
+  '..SSSSSSSSSSSS..',
+  '.SSSsSSSSSSsSSS.',
+  '.SS.SSSSSSSS.SS.',
+  '.SS.SSsSSsSS.SS.',
+  '.SS.SSSSSSSS.SS.',
+  '.SS.SSSSSSSS.SS.',
+  '.SS.BBBBBBBB.SS.',
+  '....BBBBBBBB....',
+  '....BbBBBBbB....',
+  '....SSS..SSS....',
+  '....SSS..SSS....',
+  '....SSS..SSS....',
+  '....SSS..SSS....',
+  '...SSSS..SSSS...',
+] };
+
+/* ---------- Day 2 extras ---------- */
+const PINAAZ_SMILE = withSmile(PINAAZ);
+// white Delhi cab: the ZS EV body shape, repainted
+const CAB = { pal: { ...CAR.pal, G: '#ececec', l: '#ffffff', d: '#c9c9c9' }, rows: CAR.rows };
+// black cab (first ride, to Balli)
+const CAB_BLACK = { pal: { ...CAR.pal, G: '#2b2d31', l: '#4a4e55', d: '#1c1d20', r: '#8a8f96' }, rows: CAR.rows };
+// Nando's waiter: red dastar, black beard, black shirt + apron
+const WAITER_SIKH = bust({ turban: true, turbanCol: '#b8202a', turbanShade: '#8a1720', beard: true, beardCol: '#1b1215', top: '#1b1b1b', apron: true });
+
+/* ---------- Day 2 outfits ---------- */
+// Pinaaz: oversized fuzzy cream sweater (ribbed neck, cuffs and hem), blue jeans, white sneakers
+const PINAAZ_D2 = { pal: { ...PINAAZ.pal, W: '#f3eadb', w: '#e5dac8', r: '#e4d8c3', J: '#5b7fae', j: '#45668f', O: '#f7f7f4', o: '#bdbdb8' }, rows: [
+  ...PINAAZ.rows.slice(0, 11),
+  '.KKKWWrrrrWWKKK.',
+  '.KKWWWWWWWWWWKK.',
+  '.KKWWwWWWWWwWKK.',
+  '.KKWWWWWwWWWWKK.',
+  '.KWWWwWWWWWWWWK.',
+  '..WWWWWWWWwWWW..',
+  '..WwWWwWWWWWwW..',
+  '..WwWWWWWwWWwW..',
+  '..rwWWWWWWWWwr..',
+  '..SrrrrrrrrrrS..',
+  '....JJJJJJJJ....',
+  '....JJJjjJJJ....',
+  '....JJJ..JJJ....',
+  '....JjJ..JjJ....',
+  '....JJJ..JJJ....',
+  '....OOO..OOO....',
+  '...oOOO..OOOo...',
+] };
+const PINAAZ_D2_SMILE = withSmile(PINAAZ_D2);
+// Abhiraj: thin clear glasses, beard, dark olive zip jacket over a grey tee, blue jeans, white shoes, hands in pockets
+const ABHIRAJ_D2 = { pal: { ...ABHIRAJ_D1.pal, L: '#b9b2a4', J: '#353a33', j: '#23271f', z: '#8f8f8a', T: '#55575e',
+  P: '#5b7fae', p: '#45668f', O: '#f7f7f4', o: '#bdbdb8' }, rows: [
+  ...ABHIRAJ_D1.rows.slice(0, 6),
+  '...SLLLSSLLLS...',
+  '...SLELLLLELS...',
+  ...ABHIRAJ_D1.rows.slice(8, 13),
+  '...JJjTTTTjJJ...',
+  '..JJJJjTTjJJJJ..',
+  '.JJJJJJzJJJJJJJ.',
+  '.JjJJJJzJJJJJjJ.',
+  '.JjJJJJzJJJJJjJ.',
+  '.JjJjJJzJJjJJjJ.',
+  '.JjJJJJzJJJJJjJ.',
+  '.JjJJJJzJJJJJjJ.',
+  '..jJJJJzJJJJJj..',
+  '...PPPPPPPPPP...',
+  '...PPPP..PPPP...',
+  '...PpPP..PPpP...',
+  '...PPPP..PPPP...',
+  '...OOOO..OOOO...',
+  '..oOOOO..OOOOo..',
 ] };

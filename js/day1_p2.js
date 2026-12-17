@@ -1,21 +1,22 @@
 'use strict';
 /* ================= DAY 1 · PART 2 — Fries Date ================= */
 
-function drawCar(x, y, s = 2, wheelT = 0) {
-  drawSprite(CAR, x, y, s);
+// heads: which people show in the front window ('A' Abhiraj, 'P' Pinaaz)
+function drawCar(x, y, s = 2, wheelT = 0, heads = 'AP', sprite = CAR) {
+  drawSprite(sprite, x, y, s);
   // heads in the front window: Abhiraj (driving) + Pinaaz
   const hx = (cx, cy, hair, skin, beard) => {
     ctx.fillStyle = hair; ctx.fillRect(x + cx * s, y + cy * s, 4 * s, 2 * s); ctx.fillRect(x + cx * s, y + (cy + 2) * s, 2 * s, 3 * s);
     ctx.fillStyle = skin; ctx.fillRect(x + (cx + 2) * s, y + (cy + 2) * s, 2 * s, 2 * s);
     if (beard) { ctx.fillStyle = beard; ctx.fillRect(x + (cx + 2) * s, y + (cy + 4) * s, 2 * s, 1 * s); }
   };
-  hx(23, 3, '#16100f', '#c98f6b', '#1f1512');
-  hx(28, 3, '#1b1215', '#d9a07c');
+  if (heads.includes('A')) hx(25, 3, '#16100f', '#c98f6b', '#1f1512');
+  if (heads.includes('P')) hx(29, 3, '#1b1215', '#d9a07c');
   // spinning wheel spokes
-  for (const wx of [11, 35]) {
+  for (const wx of [11, 37]) {
     const a = wheelT * 8;
     ctx.fillStyle = '#555a60';
-    ctx.fillRect(x + (wx + Math.round(Math.cos(a) * 2)) * s, y + (14 + Math.round(Math.sin(a) * 2)) * s, s, s);
+    ctx.fillRect(x + (wx + Math.round(Math.cos(a) * 2)) * s, y + (15 + Math.round(Math.sin(a) * 2)) * s, s, s);
   }
 }
 

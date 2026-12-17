@@ -137,3 +137,49 @@ button{font-family:inherit;cursor:pointer}
   background:#f2e6c8;color:#3a2418;font-size:calc(var(--px)*7);line-height:1.4;border:calc(var(--px)*1.5) solid #3a2418;
   clip-path:polygon(0 0,85% 0,100% 50%,85% 100%,0 100%);animation:slidein .6s}
 @keyframes slidein{from{transform:translateX(-110%)}}
+
+/* ---------- Day 2: low battery alert ---------- */
+.alert{position:absolute;top:calc(var(--px)*140);left:calc(var(--px)*24);right:calc(var(--px)*24);text-align:center;
+  background:#2a0d0a;color:#fff3d6;border:calc(var(--px)*1.5) solid #e8473a;padding:calc(var(--px)*6);font-size:calc(var(--px)*5);line-height:1.7;
+  box-shadow:0 0 0 var(--px) #000,0 0 calc(var(--px)*12) #e8473a88;animation:alertpulse .5s steps(2) infinite}
+.alert b{color:#e8473a;font-weight:normal;font-size:calc(var(--px)*10)}
+.alert span{font-size:calc(var(--px)*3.8);color:#f5c518}
+@keyframes alertpulse{50%{border-color:#7a1f18;box-shadow:0 0 0 var(--px) #000}}
+
+/* ---------- Day 2: cold shower ---------- */
+.nerves.cold .nbar i{background:linear-gradient(90deg,#9fd3ff,#3a7fd4)}
+.checklist{position:absolute;top:calc(var(--px)*38);left:calc(var(--px)*4);background:#1b2a33d9;color:#dfeff8;
+  font-size:calc(var(--px)*3.3);line-height:1.8;padding:calc(var(--px)*3) calc(var(--px)*4);border:var(--px) solid #0d161c}
+.checklist .ok{color:#8fe07a}
+.ctrls{position:absolute;left:calc(var(--px)*4);right:calc(var(--px)*4);bottom:calc(var(--px)*4);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--px)*3)}
+.ctrl{display:flex;align-items:center;justify-content:center;text-align:center;height:calc(var(--px)*24);font-size:calc(var(--px)*3.3);line-height:1.5;padding:0;color:#1b2a33;
+  border:calc(var(--px)*1.2) solid #1b2a33;box-shadow:inset 0 calc(var(--px)*-2) 0 #0002;touch-action:none}
+.ctrl.tool{background:#f4f1ea}
+.ctrl.tool[data-t="soap"]{background:#cfeaff}
+.ctrl.tool[data-t="shampoo"]{background:#ffe1a8}
+.ctrl.tool[data-t="cond"]{background:#ffd1e0}
+.ctrl.tool[data-t="brush"]{background:#d8f5c8}
+.ctrl.sel{outline:calc(var(--px)*1.5) solid #f5c518;transform:translateY(calc(var(--px)*-1.5))}
+.ctrl.part{background:#9fc6dc}
+.ctrl.part.target{animation:pulse .6s steps(2) infinite;background:#f5d76a}
+.ctrl.part.on{background:#3a7fd4;color:#fff;box-shadow:none}
+
+/* ---------- Day 2: smell + spice ---------- */
+.nerves.stink .nbar i{background:#8fae3a}
+.nerves.air{top:calc(var(--px)*36)}
+.nerves.air .nbar i{background:#9fd3ff}
+.nerves.spice .nbar i{background:linear-gradient(90deg,#f5c518,#e8473a)}
+.smellhint{top:calc(var(--px)*242)}
+.breathe.hold{left:50%;transform:translateX(-50%);bottom:calc(var(--px)*12);padding:calc(var(--px)*5) calc(var(--px)*12)}
+.breathe.hold.on{transform:translateX(-50%) translateY(var(--px))}
+.ctrls.two{grid-template-columns:1fr 1fr;bottom:calc(var(--px)*10)}
+.ctrls.two .ctrl{height:calc(var(--px)*32);font-size:calc(var(--px)*4.5)}
+.ctrl.eat{background:#ffb08a}
+.ctrl.look{background:#ffc8dc}
+.ctrl.look.on{background:#e0457a;color:#fff;box-shadow:none}
+#ui,#ui *{-webkit-touch-callout:none}
+.stepin{position:absolute;left:calc(var(--px)*4);right:calc(var(--px)*4);bottom:calc(var(--px)*60);height:calc(var(--px)*20);
+  font-size:calc(var(--px)*4.2);background:#3a7fd4;color:#fff;border:calc(var(--px)*1.2) solid #1b2a33;box-shadow:inset 0 calc(var(--px)*-2) 0 #0003;touch-action:none}
+.stepin.in{background:#9fd3ff;color:#1b2a33}
+.ctrl.part.aim{outline:calc(var(--px)*1.5) solid #3a7fd4;outline-offset:calc(var(--px)*-3)}
+.ctrl.part{grid-column:span 2}
