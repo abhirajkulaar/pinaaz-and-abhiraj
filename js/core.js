@@ -96,7 +96,7 @@ function drawSunburst(cx, cy, c1 = '#f7d77a', c2 = '#f2c14e') {
     ctx.fill();
   }
 }
-const LOCK_URL = spriteURL(LOCK, 4), POTATO_URL = spriteURL(POTATO, 4);
+const LOCK_URL = spriteURL(LOCK, 4), POTATO_URL = spriteURL(POTATO, 4), CIGS_URL = spriteURL(CIGS, 4);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const BG = (() => {
   const c = document.createElement('canvas'); c.width = W; c.height = H;

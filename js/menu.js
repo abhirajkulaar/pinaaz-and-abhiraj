@@ -7,7 +7,7 @@ SCENES.select = {
     for (let d = 1; d <= 8; d++) {
       const open = d <= 2, done = open && dayDone(d);
       const cls = done ? 'done' : open ? 'open' : 'locked';
-      const body = done ? `<img src="${POTATO_URL}" alt="">` : open ? `<div class="dn">${d}</div>` : `<div class="dn">${d}</div><img src="${LOCK_URL}" alt="locked">`;
+      const body = done ? `<img src="${d === 2 ? CIGS_URL : POTATO_URL}" alt="">` : open ? `<div class="dn">${d}</div>` : `<div class="dn">${d}</div><img src="${LOCK_URL}" alt="locked">`;
       tiles += `<button class="tile ${cls}" data-d="${d}"><div class="dl">DAY${done ? ' ' + d : ''}</div>${body}${done ? '<span class="check">✓</span>' : ''}</button>`;
     }
     ui.innerHTML = `<div class="titlebox"><div class="title">Pinaaz <span class="amp">&amp;</span><br>Abhiraj</div><div class="sub">~ 8 little days ~</div></div>

@@ -489,3 +489,20 @@ const ABHIRAJ_D2 = { pal: { ...ABHIRAJ_D1.pal, L: '#b9b2a4', J: '#353a33', j: '#
   '...OOOO..OOOO...',
   '..oOOOO..OOOOo..',
 ] };
+
+/* ---------- Day 2 icon: an open box of cigarettes ---------- */
+const CIGS = { pal: { K: '#2a1a14', W: '#f7f4ee', w: '#d9d3c8', R: '#c8262c', r: '#951b20', F: '#e39a4a', f: '#b86f2a', g: '#c9a24a' }, rows: [
+  '..FF.FF.FF..',
+  '.KffKffKffK.',
+  '.KRRRRRRRRK.',
+  '.KRrrrrrrRK.',
+  '.KggggggggK.',
+  '..FF.FF.FF..',
+  '.KWWRRRRWwK.',
+  '.KWRRRRRRwK.',
+  '.KWWRRRRWwK.',
+  '..FF.FF.FF..',
+  '..FF.FF.FF..',
+  '.KWwwwwwwwK.',
+  '..KKKKKKKK..',
+] };
