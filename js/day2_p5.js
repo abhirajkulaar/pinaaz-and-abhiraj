@@ -114,7 +114,7 @@ SCENES.d2_bpcl = {
 /* ---------- Sector 52: dropping her home, good night ---------- */
 SCENES.d2_dropoff = {
   init() {
-    Object.assign(sc, { carX: W + 20, out: false, px: 100, pGone: false, wave: false, abOut: false });
+    Object.assign(sc, { ay: 0, carX: W + 20, out: false, px: 100, pGone: false, wave: false, abOut: false });
     backBtn('select');
     run(async () => {
       sfx.vroom(); await tween(sc, { carX: -6 }, 1700, t => 1 - (1 - t) * (1 - t));
@@ -123,7 +123,10 @@ SCENES.d2_dropoff = {
       await tween(cam, { x: 90, y: 196, z: 1.6 }, 900);
       await dialog([{ who: 'Abhiraj', text: 'Good night, Pinaaz!' }, { who: 'Pinaaz', text: 'Good night! See you soon.' }]);
       sc.wave = true; spawn(124, 170, 8, 'heart', ['#e0457a', '#ff7aa8']); sfx.sparkle();
-      await wait(1200);
+      await wait(700);
+      sfx.blip(); tween(sc, { ay: 1 }, 500, t => 1 - (1 - t) * (1 - t));   // someone is watching...
+      await tween(cam, { x: 74, y: 150, z: 2.2 }, 700);
+      await wait(1600);
       await tween(cam, { x: 90, y: 160, z: 1 }, 600);
       sc.walking = true; await tween(sc, { px: 210 }, 1900, t => t); sc.walking = false; sc.pGone = true;
       sfx.door(); await wait(900);
@@ -133,6 +136,14 @@ SCENES.d2_dropoff = {
   update(dt) { if (sc.wave && Math.random() < dt * 2) spawn(44, 176, 1, 'heart', ['#e0457a', '#ff7aa8']); },
   draw() {
     drawHerBuildingNight();
+    if (sc.ay > 0) {   // the aunty in the window, binoculars up, following Pinaaz
+      ctx.save(); ctx.beginPath(); ctx.rect(54, 130, 24, 22); ctx.clip();
+      ctx.fillStyle = '#f5d36b'; ctx.fillRect(54, 130, 24, 22);
+      drawSprite(AUNTY, 59 + (sc.walking || sc.pGone ? 2 : 0), 152 - Math.round(16 * sc.ay), 1, {});
+      ctx.restore();
+      ctx.fillStyle = '#c9a24a'; ctx.fillRect(54, 150, 24, 2);   // sill
+      { const gx = 59 + (sc.walking || sc.pGone ? 2 : 0); if (sc.ay > .9 && (T * 3 | 0) % 4 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(gx + 3, 142, 1, 1); ctx.fillRect(gx + 8, 142, 1, 1); } }   // lens glint
+    }
     drawNightCar(Math.round(sc.carX), 218, 0, sc.out ? '' : 'AP');
     if (sc.abOut) drawSprite(ABHIRAJ_D2, 20, 172 + bob(1) * 3, 3, { blink: blinking(1.3) });
     if (sc.out && !sc.pGone) {
